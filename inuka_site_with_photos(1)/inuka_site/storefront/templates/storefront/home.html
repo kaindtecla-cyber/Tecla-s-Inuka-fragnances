@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecla's Inuka Fragrances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #2B1B2E;
+    --ink-2: #3D2740;
+    --parchment: #F6EDE4;
+    --gold: #C9922B;
+    --gold-light: #E7BE6E;
+    --rose: #C97B84;
+    --text-dark: #241220;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--text-dark);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 50% -10%, var(--ink-2) 0%, var(--ink) 60%);
+    color:var(--parchment);
+    padding:5rem 1.5rem 4rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:1.75rem;
+    opacity:0;
+    animation:fadeUp 0.8s ease forwards;
+  }
+  .bottle-wrap{
+    width:120px;
+    margin:0 auto 1.75rem;
+    opacity:0;
+    animation:fadeUp 0.9s ease 0.1s forwards;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    max-width:16ch;
+    margin:0 auto 1rem;
+    opacity:0;
+    animation:fadeUp 0.9s ease 0.2s forwards;
+  }
+  .hero p.tagline{
+    font-size:1.05rem;
+    color:#E4D4E6;
+    max-width:38ch;
+    margin:0 auto 2.25rem;
+    opacity:0;
+    animation:fadeUp 0.9s ease 0.3s forwards;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    background:linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--ink);
+    font-weight:600;
+    font-size:0.95rem;
+    padding:0.9rem 1.8rem;
+    border-radius:999px;
+    box-shadow:0 8px 24px -8px rgba(201,146,43,0.55);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    opacity:0;
+    animation:fadeUp 0.9s ease 0.4s forwards;
+  }
+  .cta:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(201,146,43,0.7);}
+  .cta:focus-visible{outline:2px solid var(--gold-light); outline-offset:3px;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .sparkle{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold-light);
+    opacity:0.5;
+    animation:rise 5s ease-in infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) scale(1); opacity:0.6;}
+    100%{transform:translateY(-90px) scale(0.3); opacity:0;}
+  }
+
+  /* ---------- NOTE (intro) ---------- */
+  .intro{
+    max-width:640px;
+    margin:0 auto;
+    padding:3.5rem 1.5rem 1rem;
+    text-align:center;
+  }
+  .intro p{
+    font-size:1.02rem;
+    color:#4A3548;
+  }
+
+  /* ---------- CATEGORIES ---------- */
+  .categories{
+    max-width:1000px;
+    margin:0 auto;
+    padding:2.5rem 1.5rem 4rem;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1.25rem;
+  }
+  @media (max-width:640px){
+    .categories{grid-template-columns:1fr;}
+  }
+  .card{
+    background:#fff;
+    border:1px solid #E9DED2;
+    border-radius:18px;
+    padding:2rem 1.75rem;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card.has-photo{padding:0 0 1.75rem;overflow:hidden;}
+  .card-photo{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+  }
+  .card.has-photo .card-body{padding:1.5rem 1.75rem 0;}
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 32px -18px rgba(43,27,46,0.35);
+  }
+  .card .icon{
+    width:40px; height:40px;
+    margin-bottom:1.1rem;
+    color:var(--gold);
+  }
+  .card h3{
+    font-size:1.25rem;
+    margin-bottom:0.5rem;
+    color:var(--ink);
+  }
+  .card p{
+    font-size:0.92rem;
+    color:#5B4857;
+    margin-bottom:0.9rem;
+  }
+  .price-tag{
+    display:inline-block;
+    font-size:0.8rem;
+    font-weight:600;
+    color:var(--rose);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 1.5rem 4rem;
+  }
+  .gallery h2{
+    text-align:center;
+    font-size:1.5rem;
+    color:var(--ink);
+    margin-bottom:1.75rem;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1rem;
+  }
+  @media (max-width:640px){
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+  }
+  .gallery-grid img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:14px;
+    border:1px solid #E9DED2;
+    transition:transform 0.25s ease;
+  }
+  .gallery-grid img:hover{transform:scale(1.03);}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--ink);
+    color:var(--parchment);
+    padding:2.75rem 1.5rem;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:2.5rem;
+    text-align:center;
+  }
+  .trust-item{max-width:220px;}
+  .trust-item .num{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    color:var(--gold-light);
+    display:block;
+    margin-bottom:0.35rem;
+  }
+  .trust-item span.label{
+    font-size:0.85rem;
+    color:#D9C8DA;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:4rem 1.5rem 3rem;
+  }
+  footer h2{
+    font-size:1.6rem;
+    margin-bottom:0.6rem;
+    color:var(--ink);
+  }
+  footer p{
+    color:#5B4857;
+    max-width:36ch;
+    margin:0 auto 1.75rem;
+    font-size:0.95rem;
+  }
+  .mark{
+    width:34px;
+    margin:2.5rem auto 0.75rem;
+    opacity:0.7;
+  }
+  .fine{
+    font-size:0.75rem;
+    color:#9C8A98;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="sparkle" style="width:6px;height:6px; left:32%; top:60%; animation-delay:0s;"></div>
+  <div class="sparkle" style="width:4px;height:4px; left:48%; top:65%; animation-delay:1.4s;"></div>
+  <div class="sparkle" style="width:5px;height:5px; left:62%; top:58%; animation-delay:2.6s;"></div>
+  <div class="sparkle" style="width:3px;height:3px; left:40%; top:70%; animation-delay:3.5s;"></div>
+
+  <p class="eyebrow">Independent INUKA Distributor</p>
+
+  <div class="bottle-wrap">
+    <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E7BE6E"/>
+          <stop offset="100%" stop-color="#C9922B"/>
+        </linearGradient>
+        <linearGradient id="bottleGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F6EDE4" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#E4D4E6" stop-opacity="0.65"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="10" width="20" height="14" rx="3" fill="url(#capGrad)"/>
+      <rect x="46" y="4" width="8" height="8" rx="2" fill="url(#capGrad)"/>
+      <path d="M32 24 h36 l6 20 v78 a8 8 0 0 1 -8 8 h-32 a8 8 0 0 1 -8 -8 v-78 z" fill="url(#bottleGrad)" stroke="#C9922B" stroke-width="1.5"/>
+      <path d="M40 60 q10 -10 20 0 q10 10 20 0" fill="none" stroke="#C9922B" stroke-width="1.2" opacity="0.55"/>
+      <path d="M38 78 q12 -12 24 0 q12 12 24 0" fill="none" stroke="#C9922B" stroke-width="1.2" opacity="0.35"/>
+    </svg>
+  </div>
+
+  <h1>Tecla's Inuka Fragrances</h1>
+  <p class="tagline">Signature scents &amp; self-care, delivered across Harare.</p>
+  <a class="cta" href="https://wa.me/263784961135?text=Hi%20Tecla%2C%20I'd%20like%20to%20see%20your%20Inuka%20price%20list" target="_blank" rel="noopener">
+    Order on WhatsApp →
+  </a>
+</section>
+
+<div class="intro">
+  <p>I'm Tecla, your local INUKA plug. From everyday perfumes to hair and skin care, every item is sourced through INUKA and ready for pickup or delivery around Harare. Message me for today's full price list and available scents.</p>
+</div>
+
+<section class="categories">
+  <div class="card has-photo">
+    <img class="card-photo" src="{% static 'storefront/images/modern-me-group.jpg' %}" alt="INUKA Modern Me perfume range in assorted colours">
+    <div class="card-body">
+    <h3>Perfumes</h3>
+    <p>Modern Me — Pink, Purple, Yellow, Lime · Message — Hope, Faith, Dream <strong>$15</strong><br>Exclusive Rage <strong>$20</strong></p>
+    <span class="price-tag">From $15</span>
+    </div>
+  </div>
+  <div class="card">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 2.5 4 5.5 4 8.5a4 4 0 0 1-8 0C8 8.5 10 5.5 12 3Z"/></svg>
+    <h3>Body &amp; Bath</h3>
+    <p>Body &amp; Hair Mist <strong>$8</strong> · Bathing Salts <strong>$5</strong> · Body Lotion <strong>$10</strong></p>
+    <span class="price-tag">From $5</span>
+  </div>
+  <div class="card">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 14c0-5 3.5-9 8-9s8 4 8 9c0 3-2 5-3 6M9 20c1-1.5 1-3 1-5M15 20c-1-1.5-1-3-1-5"/></svg>
+    <h3>Hair Care</h3>
+    <p>Growth oils, hair food, shampoo &amp; conditioner for healthy hair.</p>
+    <span class="price-tag">Ask for current prices</span>
+  </div>
+  <div class="card">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21c0-4 2-8 4-8s4 4 4 8M9 6a3 3 0 1 1 6 0c0 2-1 3-3 5-2-2-3-3-3-5Z"/></svg>
+    <h3>Cosmetics</h3>
+    <p>Long-wear matte lipsticks, foundation &amp; lip care that lasts all day.</p>
+    <span class="price-tag">Ask for current prices</span>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>From the collection</h2>
+  <div class="gallery-grid">
+    <img src="{% static 'storefront/images/modern-me-boxes.jpg' %}" alt="INUKA Modern Me perfume boxes — Pink, Orange, Yellow, Purple, Lime">
+    <img src="{% static 'storefront/images/ignite-billion-her.jpg' %}" alt="INUKA Ignite and Billion For Her perfumes">
+    <img src="{% static 'storefront/images/exclusive-parfum.jpg' %}" alt="INUKA parfum, Be Bold Be Brave Be Brilliant">
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-item">
+    <span class="num">Authentic</span>
+    <span class="label">Sourced through official INUKA stock</span>
+  </div>
+  <div class="trust-item">
+    <span class="num">Harare</span>
+    <span class="label">Delivery &amp; pickup available around the city</span>
+  </div>
+  <div class="trust-item">
+    <span class="num">WhatsApp</span>
+    <span class="label">Quick replies, easy ordering</span>
+  </div>
+</section>
+
+<footer>
+  <h2>Ready to shop?</h2>
+  <p>Send a message for the full catalogue, current prices and available scents.</p>
+  <a class="cta" href="https://wa.me/263784961135?text=Hi%20Tecla%2C%20I'd%20like%20to%20see%20your%20Inuka%20price%20list" target="_blank" rel="noopener">
+    Message 0784 961 135 →
+  </a>
+  <svg class="mark" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="40" y="10" width="20" height="14" rx="3" fill="#C9922B"/>
+    <path d="M32 24 h36 l6 20 v78 a8 8 0 0 1 -8 8 h-32 a8 8 0 0 1 -8 -8 v-78 z" fill="none" stroke="#C9922B" stroke-width="2"/>
+  </svg>
+  <p class="fine">Tecla's Inuka Fragrances · Independent Distributor</p>
+</footer>
+
+</body>
+</html>
