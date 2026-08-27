@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -142,6 +143,14 @@
     padding:2rem 1.75rem;
     transition:transform 0.25s ease, box-shadow 0.25s ease;
   }
+  .card.has-photo{padding:0 0 1.75rem;overflow:hidden;}
+  .card-photo{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+  }
+  .card.has-photo .card-body{padding:1.5rem 1.75rem 0;}
   .card:hover{
     transform:translateY(-4px);
     box-shadow:0 16px 32px -18px rgba(43,27,46,0.35);
@@ -168,6 +177,36 @@
     color:var(--rose);
     letter-spacing:0.02em;
   }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 1.5rem 4rem;
+  }
+  .gallery h2{
+    text-align:center;
+    font-size:1.5rem;
+    color:var(--ink);
+    margin-bottom:1.75rem;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1rem;
+  }
+  @media (max-width:640px){
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+  }
+  .gallery-grid img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:14px;
+    border:1px solid #E9DED2;
+    transition:transform 0.25s ease;
+  }
+  .gallery-grid img:hover{transform:scale(1.03);}
 
   /* ---------- TRUST STRIP ---------- */
   .trust{
@@ -251,22 +290,24 @@
   </div>
 
   <h1>Tecla's Inuka Fragrances</h1>
-  <p class="tagline">Signature scents &amp; self-care, delivered across Harare,Mutare,Mashava.</p>
+  <p class="tagline">Signature scents &amp; self-care, delivered across Harare.</p>
   <a class="cta" href="https://wa.me/263784961135?text=Hi%20Tecla%2C%20I'd%20like%20to%20see%20your%20Inuka%20price%20list" target="_blank" rel="noopener">
     Order on WhatsApp →
   </a>
 </section>
 
 <div class="intro">
-  <p>I'm Tecla, your local INUKA plug. From everyday perfumes to hair and skin care, every item is sourced through INUKA and ready for pickup or delivery around Harare,Mutare and Mashava. Message me for today's full price list and available scents.</p>
+  <p>I'm Tecla, your local INUKA plug. From everyday perfumes to hair and skin care, every item is sourced through INUKA and ready for pickup or delivery around Harare. Message me for today's full price list and available scents.</p>
 </div>
 
 <section class="categories">
-  <div class="card">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6M10 3v3.5l-3 3.5v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l-3-3.5V3"/></svg>
+  <div class="card has-photo">
+    <img class="card-photo" src="{% static 'storefront/images/modern-me-group.jpg' %}" alt="INUKA Modern Me perfume range in assorted colours">
+    <div class="card-body">
     <h3>Perfumes</h3>
     <p>Modern Me — Pink, Purple, Yellow, Lime · Message — Hope, Faith, Dream <strong>$15</strong><br>Exclusive Rage <strong>$20</strong></p>
     <span class="price-tag">From $15</span>
+    </div>
   </div>
   <div class="card">
     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 2.5 4 5.5 4 8.5a4 4 0 0 1-8 0C8 8.5 10 5.5 12 3Z"/></svg>
@@ -288,13 +329,22 @@
   </div>
 </section>
 
+<section class="gallery">
+  <h2>From the collection</h2>
+  <div class="gallery-grid">
+    <img src="{% static 'storefront/images/modern-me-boxes.jpg' %}" alt="INUKA Modern Me perfume boxes — Pink, Orange, Yellow, Purple, Lime">
+    <img src="{% static 'storefront/images/ignite-billion-her.jpg' %}" alt="INUKA Ignite and Billion For Her perfumes">
+    <img src="{% static 'storefront/images/exclusive-parfum.jpg' %}" alt="INUKA parfum, Be Bold Be Brave Be Brilliant">
+  </div>
+</section>
+
 <section class="trust">
   <div class="trust-item">
     <span class="num">Authentic</span>
     <span class="label">Sourced through official INUKA stock</span>
   </div>
   <div class="trust-item">
-    <span class="num">Harare,Mutare and Mashava</span>
+    <span class="num">Harare</span>
     <span class="label">Delivery &amp; pickup available around the city</span>
   </div>
   <div class="trust-item">
@@ -304,7 +354,7 @@
 </section>
 
 <footer>
-  <h2>Ready to shop?or Join</h2>
+  <h2>Ready to shop?</h2>
   <p>Send a message for the full catalogue, current prices and available scents.</p>
   <a class="cta" href="https://wa.me/263784961135?text=Hi%20Tecla%2C%20I'd%20like%20to%20see%20your%20Inuka%20price%20list" target="_blank" rel="noopener">
     Message 0784 961 135 →
